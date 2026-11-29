@@ -1,0 +1,25 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-title>Inscription</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+  <ion-item>
+    <ion-input label="Nom" labelPlacement="floating" [(ngModel)]="nom"></ion-input>
+  </ion-item>
+  <ion-item>
+    <ion-input label="Prénom" labelPlacement="floating" [(ngModel)]="prenom"></ion-input>
+  </ion-item>
+  <ion-item>
+    <ion-input label="Âge" type="number" labelPlacement="floating" [(ngModel)]="age"></ion-input>
+  </ion-item>
+  <ion-item>
+    <ion-input label="E-mail" type="email" labelPlacement="floating" [(ngModel)]="email"></ion-input>
+  </ion-item>
+  <ion-item>
+    <ion-input label="Mot de passe" type="password" labelPlacement="floating" [(ngModel)]="password"></ion-input>
+  </ion-item>
+
+  <ion-button expand="block" class="ion-margin-top" (click)="onRegister()">S'inscrire</ion-button>
+</ion-content>
