@@ -1,6 +1,7 @@
 import { Component } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { IonHeader, IonToolbar, IonTitle, IonContent, IonItem, IonInput, IonButton } from '@ionic/angular';
+import { AuthService } from '../../services/auth';
 @Component({
   selector: 'app-register',
   templateUrl: './register.page.html',
@@ -14,7 +15,14 @@ export class RegisterPage {
   prenom = '';
   age: number | null = null;
 
-  onRegister() {
-    console.log('Inscription :', this.prenom, this.nom, this.age, this.email);
+    constructor(private authService: AuthService) {}
+
+   async onRegister() {
+    try {
+      const cred = await this.authService.register(this.email, this.password);
+      console.log('Compte créé :', cred.user.uid);
+    } catch (error: any) {
+      console.error('Erreur :', error.code);
+    }
   }
 }
