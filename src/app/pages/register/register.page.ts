@@ -45,6 +45,7 @@ export class RegisterPage {
       await setDoc(doc(db, 'users', cred.user.uid), {
         nom: this.nom,
         prenom: this.prenom,
+        photo: this.photo ?? null,
         age: this.age,
         role: 'user',
         active: true,
