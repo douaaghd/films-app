@@ -1,15 +1,26 @@
-<ion-header [translucent]="true">
+<ion-header>
   <ion-toolbar>
-    <ion-title> Tab 3 </ion-title>
+    <ion-title>Mes correspondances</ion-title>
   </ion-toolbar>
 </ion-header>
 
-<ion-content [fullscreen]="true">
-  <ion-header collapse="condense">
-    <ion-toolbar>
-      <ion-title size="large">Tab 3</ion-title>
-    </ion-toolbar>
-  </ion-header>
+<ion-content>
+  @if (status()) {
+    <p class="ion-padding" style="text-align:center">{{ status() }}</p>
+  }
 
-  <app-explore-container name="Tab 3 page"></app-explore-container>
+  <ion-list>
+    @for (m of matches(); track m.user.uid) {
+      <ion-item>
+        @if (m.user.photo) {
+          <ion-avatar slot="start"><img [src]="m.user.photo" alt="" /></ion-avatar>
+        }
+        <ion-label>
+          <h2>{{ m.user.prenom }} {{ m.user.nom }}</h2>
+          <p>{{ m.user.favorites.length }} films favoris</p>
+        </ion-label>
+        <ion-badge slot="end" color="success">{{ m.score }} %</ion-badge>
+      </ion-item>
+    }
+  </ion-list>
 </ion-content>
