@@ -7,5 +7,10 @@ export const environment = {
     storageBucket: "films-app-e14b9.firebasestorage.app",
     messagingSenderId: "186414651652",
     appId: "1:186414651652:web:f45a0cb19cdf5e387ad851"
+  },
+  tmdb: {
+    apiKey: "...",
+    baseUrl: "https://api.themoviedb.org/3",
+    imageUrl: "https://image.tmdb.org/t/p/w500"
   }
 };
