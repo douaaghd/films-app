@@ -1,5 +1,6 @@
 import { Component } from '@angular/core';
 import { FormsModule } from '@angular/forms';
+import { Router } from '@angular/router';
 import { IonHeader, IonToolbar, IonTitle, IonContent, IonItem, IonInput, IonButton } from '@ionic/angular';
 import { Camera, CameraResultType, CameraSource } from '@capacitor/camera';
 import { defineCustomElements } from '@ionic/pwa-elements/loader';
@@ -22,8 +23,9 @@ export class RegisterPage {
   prenom = '';
   age: number | null = null;
   photo: string | undefined;
+  message = '';
 
-  constructor(private authService: AuthService) {}
+  constructor(private authService: AuthService, private router: Router) {}
 
   async takePhoto() {
     try {
@@ -40,19 +42,21 @@ export class RegisterPage {
   }
 
   async onRegister() {
+    this.message = 'Inscription en cours...';
     try {
       const cred = await this.authService.register(this.email, this.password);
       await setDoc(doc(db, 'users', cred.user.uid), {
         nom: this.nom,
         prenom: this.prenom,
-        photo: this.photo ?? null,
         age: this.age,
+        photo: this.photo ?? null,
         role: 'user',
         active: true,
       });
-      console.log('Compte créé et profil enregistré :', cred.user.uid);
+      this.message = 'Compte créé ! Redirection vers la connexion...';
+      setTimeout(() => this.router.navigateByUrl('/login'), 1500);
     } catch (error: any) {
-      console.error('Erreur :', error.code);
+      this.message = 'Inscription impossible : ' + error.code;
     }
   }
 }

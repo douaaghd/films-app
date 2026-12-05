@@ -28,6 +28,8 @@
   @if (photo) {
     <img [src]="photo" alt="Ta photo" style="display:block; width:120px; height:120px; object-fit:cover; border-radius:50%; margin:16px auto;" />
   }
-
+    @if (message) {
+    <p style="text-align:center">{{ message }}</p>
+  }
   <ion-button expand="block" class="ion-margin-top" (click)="onRegister()">S'inscrire</ion-button>
 </ion-content>
