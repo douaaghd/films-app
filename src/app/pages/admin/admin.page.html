@@ -1,13 +1,26 @@
-<ion-header [translucent]="true">
+<ion-header>
   <ion-toolbar>
-    <ion-title>admin</ion-title>
+    <ion-title>Administration</ion-title>
   </ion-toolbar>
 </ion-header>
 
-<ion-content [fullscreen]="true">
-  <ion-header collapse="condense">
-    <ion-toolbar>
-      <ion-title size="large">admin</ion-title>
-    </ion-toolbar>
-  </ion-header>
+<ion-content>
+  <ion-list>
+    @for (user of users(); track user.id) {
+      <ion-item>
+        @if (user.photo) {
+          <ion-avatar slot="start"><img [src]="user.photo" alt="" /></ion-avatar>
+        }
+        <ion-label>
+          <h2>{{ user.prenom }} {{ user.nom }}</h2>
+          <p>{{ user.role }} · {{ user.active ? 'Actif' : 'Désactivé' }}</p>
+        </ion-label>
+        @if (user.role !== 'admin') {
+          <ion-button slot="end" [color]="user.active ? 'danger' : 'success'" (click)="toggleActive(user)">
+            {{ user.active ? 'Désactiver' : 'Activer' }}
+          </ion-button>
+        }
+      </ion-item>
+    }
+  </ion-list>
 </ion-content>
