@@ -30,7 +30,8 @@ export class LoginPage {
         this.message = 'Ce compte est désactivé.';
         return;
       }
-      await this.router.navigateByUrl('/tabs/tab1');
+            const destination = profile && profile['role'] === 'admin' ? '/admin' : '/tabs/tab1';
+      await this.router.navigateByUrl(destination);
     } catch (error: any) {
       this.message = 'Connexion impossible : ' + error.code;
     }
