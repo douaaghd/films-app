@@ -12,8 +12,8 @@
     <ion-input label="Mot de passe" type="password" labelPlacement="floating" [(ngModel)]="password"></ion-input>
   </ion-item>
 
-  @if (message) {
-    <p style="color:#ff6b6b">{{ message }}</p>
+  @if (message()) {
+    <p style="color:#ff6b6b; text-align:center">{{ message() }}</p>
   }
 
   <ion-button expand="block" class="ion-margin-top" (click)="onLogin()">Se connecter</ion-button>

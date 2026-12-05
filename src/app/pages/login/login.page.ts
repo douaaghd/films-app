@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { Router } from '@angular/router';
 import { IonHeader, IonToolbar, IonTitle, IonContent, IonItem, IonInput, IonButton } from '@ionic/angular';
@@ -15,24 +15,24 @@ import { db } from '../../firebase';
 export class LoginPage {
   email = '';
   password = '';
-  message = '';
+  message = signal('');
 
   constructor(private authService: AuthService, private router: Router) {}
 
   async onLogin() {
-    this.message = '';
+    this.message.set('');
     try {
       const cred = await this.authService.login(this.email, this.password);
       const snap = await getDoc(doc(db, 'users', cred.user.uid));
       const profile = snap.data();
       if (profile && profile['active'] === false) {
         await this.authService.logout();
-        this.message = 'Ce compte est désactivé.';
+        this.message.set('Ce compte est désactivé.');
         return;
       }
       await this.router.navigateByUrl('/tabs/tab1');
     } catch (error: any) {
-      this.message = 'Connexion impossible : ' + error.code;
+      this.message.set('Connexion impossible : ' + error.code);
     }
   }
 }
