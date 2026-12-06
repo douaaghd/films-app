@@ -1,14 +1,54 @@
-import { Component } from '@angular/core';
-import { IonHeader, IonToolbar, IonTitle, IonContent } from '@ionic/angular';
-
-import { ExploreContainerComponent } from '../explore-container/explore-container.component';
+import { Component, signal } from '@angular/core';
+import { IonHeader, IonToolbar, IonTitle, IonContent, IonList, IonItem, IonLabel, IonAvatar, IonBadge } from '@ionic/angular';
+import { onAuthStateChanged } from 'firebase/auth';
+import { collection, getDocs } from 'firebase/firestore';
+import { auth, db } from '../firebase';
+import { findMatches, MatchResult, UserWithFavorites } from '../services/matching';
 
 @Component({
   selector: 'app-tab3',
   templateUrl: 'tab3.page.html',
   styleUrls: ['tab3.page.scss'],
-  imports: [IonHeader, IonToolbar, IonTitle, IonContent, ExploreContainerComponent],
+  imports: [IonHeader, IonToolbar, IonTitle, IonContent, IonList, IonItem, IonLabel, IonAvatar, IonBadge],
 })
 export class Tab3Page {
-  constructor() {}
+  matches = signal<MatchResult[]>([]);
+  status = signal('Chargement...');
+
+  constructor() {
+    onAuthStateChanged(auth, (user) => {
+      if (user) {
+        this.loadMatches(user.uid);
+      } else {
+        this.status.set('Connecte-toi pour voir tes correspondances.');
+      }
+    });
+  }
+
+  async loadMatches(uid: string) {
+    const snap = await getDocs(collection(db, 'users'));
+    const all = snap.docs
+      .map((d) => ({ uid: d.id, ...d.data() }) as any)
+      .filter((u) => u.active !== false)
+      .map(
+        (u) =>
+          ({
+            uid: u.uid,
+            prenom: u.prenom ?? '',
+            nom: u.nom ?? '',
+            photo: u.photo ?? null,
+            favorites: u.favorites ?? [],
+          }) as UserWithFavorites
+      );
+
+    const me = all.find((u) => u.uid === uid);
+    if (!me || me.favorites.length === 0) {
+      this.status.set('Ajoute des films à ta playlist pour voir tes correspondances.');
+      return;
+    }
+
+    const result = findMatches(me, all);
+    this.matches.set(result);
+    this.status.set(result.length ? '' : 'Aucune correspondance au-dessus de 75 % pour le moment.');
+  }
 }
