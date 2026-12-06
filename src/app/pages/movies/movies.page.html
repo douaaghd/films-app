@@ -1,0 +1,36 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-title>Films</ion-title>
+  </ion-toolbar>
+  <ion-toolbar>
+    <ion-searchbar placeholder="Rechercher un film" (ionInput)="onSearch($event)"></ion-searchbar>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content>
+  @if (status()) {
+    <p class="status">{{ status() }}</p>
+  }
+
+  <ion-list>
+    @for (m of movies(); track m.id) {
+      <ion-item>
+        <ion-thumbnail slot="start">
+          <img [src]="poster(m.poster_path)" [alt]="m.title" />
+        </ion-thumbnail>
+        <ion-label>
+          <h2>{{ m.title }}</h2>
+          <p>{{ year(m) }} · note {{ m.vote_average.toFixed(1) }}</p>
+        </ion-label>
+        <ion-button
+          slot="end"
+          fill="outline"
+          [color]="isFavorite(m.id) ? 'danger' : 'primary'"
+          (click)="toggleFavorite(m)"
+        >
+          {{ isFavorite(m.id) ? 'Retirer' : 'Favori' }}
+        </ion-button>
+      </ion-item>
+    }
+  </ion-list>
+</ion-content>
