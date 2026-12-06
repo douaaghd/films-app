@@ -9,8 +9,4 @@ export const routes: Routes = [
     path: 'register',
     loadComponent: () => import('./pages/register/register.page').then((m) => m.RegisterPage),
   },
-  {
-    path: 'movies',
-    loadComponent: () => import('./pages/movies/movies.page').then((m) => m.MoviesPage),
-  },
 ];
