@@ -1,19 +1,28 @@
-import { Component, signal } from '@angular/core';
-import { IonHeader, IonToolbar, IonTitle, IonContent, IonList, IonItem, IonLabel, IonAvatar, IonBadge } from '@ionic/angular';
-import { onAuthStateChanged } from 'firebase/auth';
-import { collection, getDocs } from 'firebase/firestore';
+import { Component,inject, signal } from '@angular/core';
+import { Router } from '@angular/router';
+import {
+  IonHeader, IonToolbar, IonTitle, IonContent, IonList, IonItem,
+  IonLabel, IonAvatar, IonBadge, IonButtons, IonButton,
+} from '@ionic/angular';
+import { onAuthStateChanged, signOut } from 'firebase/auth';import { collection, getDocs } from 'firebase/firestore';
 import { auth, db } from '../firebase';
 import { findMatches, computeScore, MatchResult, UserWithFavorites } from '../services/matching';
 @Component({
   selector: 'app-tab3',
   templateUrl: 'tab3.page.html',
   styleUrls: ['tab3.page.scss'],
-  imports: [IonHeader, IonToolbar, IonTitle, IonContent, IonList, IonItem, IonLabel, IonAvatar, IonBadge],
+  imports: [IonHeader, IonToolbar, IonTitle, IonContent, IonList, IonItem, IonLabel, IonAvatar, IonBadge , 
+IonButtons, IonButton
+  ],
 })
 export class Tab3Page {
+  private router = inject(Router);
   matches = signal<MatchResult[]>([]);
   status = signal('Chargement...');
-
+async logout() {
+    await signOut(auth);
+    this.router.navigateByUrl('/login', { replaceUrl: true });
+  }
   constructor() {
     onAuthStateChanged(auth, (user) => {
       if (user) {

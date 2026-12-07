@@ -1,9 +1,11 @@
 <ion-header>
   <ion-toolbar>
     <ion-title>Mes correspondances</ion-title>
+    <ion-buttons slot="end">
+      <ion-button (click)="logout()">Déconnexion</ion-button>
+    </ion-buttons>
   </ion-toolbar>
 </ion-header>
-
 <ion-content>
   @if (status()) {
     <p class="ion-padding" style="text-align:center">{{ status() }}</p>
