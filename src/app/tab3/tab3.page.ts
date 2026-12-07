@@ -3,8 +3,7 @@ import { IonHeader, IonToolbar, IonTitle, IonContent, IonList, IonItem, IonLabel
 import { onAuthStateChanged } from 'firebase/auth';
 import { collection, getDocs } from 'firebase/firestore';
 import { auth, db } from '../firebase';
-import { findMatches, MatchResult, UserWithFavorites } from '../services/matching';
-
+import { findMatches, computeScore, MatchResult, UserWithFavorites } from '../services/matching';
 @Component({
   selector: 'app-tab3',
   templateUrl: 'tab3.page.html',
@@ -46,7 +45,16 @@ export class Tab3Page {
       this.status.set('Ajoute des films à ta playlist pour voir tes correspondances.');
       return;
     }
-
+    console.log('Utilisateurs chargés :', all.length);
+    all
+      .filter((u) => u.uid !== me.uid)
+      .forEach((u) =>
+        console.log(u.prenom, '→', u.favorites.length, 'favoris, score :', computeScore(me.favorites, u.favorites))
+      );
+    
+    console.log('Utilisateurs chargés :', all.length);
+console.log('Mes favoris :', me.favorites.length);
+all.forEach((u) => console.log(u.uid, '→', u.favorites.length, 'favoris'));
     const result = findMatches(me, all);
     this.matches.set(result);
     this.status.set(result.length ? '' : 'Aucune correspondance au-dessus de 75 % pour le moment.');

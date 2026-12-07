@@ -26,6 +26,8 @@ export class MoviesPage implements OnInit {
   favoriteIds = signal<Set<number>>(new Set());
   status = signal('Chargement...');
   private timer: any;
+  
+  
 
   ngOnInit() {
     this.loadPopular();
