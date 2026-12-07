@@ -6,6 +6,66 @@
 
 <ion-content>
   <ion-list>
+    <ion-list-header>Ajouter un film</ion-list-header>
+
+    <ion-item>
+      <ion-input
+        label="Titre"
+        labelPlacement="floating"
+        [value]="title()"
+        (ionInput)="title.set($any($event).detail.value ?? '')"
+      ></ion-input>
+    </ion-item>
+
+    <ion-item>
+      <ion-input
+        label="Année"
+        labelPlacement="floating"
+        type="number"
+        [value]="year()"
+        (ionInput)="year.set($any($event).detail.value ?? '')"
+      ></ion-input>
+    </ion-item>
+
+    <ion-item>
+      <ion-input
+        label="Genres (séparés par des virgules)"
+        labelPlacement="floating"
+        placeholder="Action, Drame"
+        [value]="genres()"
+        (ionInput)="genres.set($any($event).detail.value ?? '')"
+      ></ion-input>
+    </ion-item>
+
+    <ion-item>
+      <ion-input
+        label="Acteurs (séparés par des virgules)"
+        labelPlacement="floating"
+        placeholder="Tom Hanks, Meg Ryan"
+        [value]="actors()"
+        (ionInput)="actors.set($any($event).detail.value ?? '')"
+      ></ion-input>
+    </ion-item>
+
+    <ion-item>
+      <ion-input
+        label="Affiche (URL, facultatif)"
+        labelPlacement="floating"
+        [value]="poster()"
+        (ionInput)="poster.set($any($event).detail.value ?? '')"
+      ></ion-input>
+    </ion-item>
+
+    <ion-item lines="none">
+      <ion-button (click)="addMovie()" [disabled]="saving()">Ajouter le film</ion-button>
+      @if (movieStatus()) {
+        <ion-label class="ion-padding-start">{{ movieStatus() }}</ion-label>
+      }
+    </ion-item>
+  </ion-list>
+
+  <ion-list>
+    <ion-list-header>Utilisateurs</ion-list-header>
     @for (user of users(); track user.id) {
       <ion-item>
         @if (user.photo) {
